@@ -1,0 +1,316 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[a4paper, margin=1cm]{geometry}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{parskip} % Remove paragraph spacing
+\usepackage{amsmath} % for better formatting
+\usepackage{listings} % for code formatting
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{longtable}
+
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+
+\hypersetup{
+    colorlinks,
+    linkcolor={red!50!black},
+    citecolor={blue!50!black},
+    urlcolor={blue!80!black}
+}
+
+% Comandos personales
+\newcommand{\kfold}{\textit{K-fold} }
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    {\Huge \textbf{Aprendizaje Automático I}}\\
+    \vspace{0.5cm}
+    {\Large \textbf{Trabajo Práctico I}}\\
+    \vspace{0.5cm}
+    {\textbf{1C 2025}}\\
+    \vspace{2cm}
+
+    {\Large
+    \begin{tabular}{l c r}
+        Dante Culaciati & 351/22 & mellidante@gmail.com \\
+        Mauro Chavez & ?? & a@gmail.com \\
+        Iván Lewkovicz & ?? & a@gmail.com \\
+        Santiago Drelewicz & ?? & a@gmail.com \\
+        Matías Torrez & ?? & a@gmail.com \\
+    \end{tabular}
+    }
+
+    \vfill
+    \includegraphics[width=0.3\textwidth]{img/logo_uba.jpg}\\
+    \vspace{2cm}
+    \includegraphics[width=0.3\textwidth]{img/logo_dc.jpg}\\
+\end{titlepage}
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Ejercicio 1}
+\par En este inciso se pide separar los datos en conjuntos de entrenamiento y evaluación, donde no se debe utilizar la libreria \texttt{train\_test\_split} de \texttt{sklearn}.
+
+\par Primero se realizó una exploración de los datos, donde se observa que el dataset posee $200$ features, todas numericas, y $500$ filas.
+Se observa que el dataset no tiene valores nulos y que además se trata de un problema desbalanceado, donde el $\%70$ de los datos pertenecen a la clase $1$ y el $30\%$ restante pertenece a la clase $0$, por lo que no es necesario realizar un preprocesamiento de los datos. 
+Se decide entonces utilizar el $80\%$ de los datos para entrenamiento y el $20\%$ restante para evaluación.
+
+\par Como la proporción de los datos es desbalanceada, se realizó un \texttt{stratified\_split} en la separación de los datos, procurando mantener la proporción del dataset original para los datos de entrenamiento y evaluación. 
+
+\section{Ejercicio 2}
+% Explique la fuente de los datos, su preprocesamiento y las características principales. Incluya gráficos si es necesario.
+\par Para la primera parte de este ejercicio, se entrenó un arból de decisión con altura máxima 3 y se estimó la performance del modelo con \kfold cross validation para distintas métricas. 
+Las métricas utilizadas son \textit{Accuracy}, \textit{AUPRC} y \textit{AUC ROC}, y se realizó un \kfold con $K=5$.
+\par En la tabla \ref{tab:resultados-permutaciones} se muestran los resultados obtenidos para cada una de las $5$ permutaciones de los datos, así como el promedio de cada métrica para todas las permutaciones y el resultado global,
+obtenido al calcular las métricas utilizando el conjunto de predicciones formado a partir de concatenar las predicciones de cada fold.
+
+\begin{table}[h!]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Permutación} & \textbf{Accuracy (training)} & \textbf{Accuracy (validación)} & \textbf{AUPRC (training)} & \textbf{AUPRC (validación)} & \textbf{AUC ROC (training)} & \textbf{AUC ROC (validación)} \\
+    \hline
+    1 & 0.8313 & 0.6750 & 0.6812 & 0.3472 & 0.8293 & 0.5774 \\
+    2 & 0.7844 & 0.6000 & 0.6548 & 0.3758 & 0.8317 & 0.6217 \\
+    3 & 0.7906 & 0.7375 & 0.6602 & 0.4367 & 0.8303 & 0.6499 \\
+    4 & 0.8531 & 0.6125 & 0.7458 & 0.2759 & 0.8324 & 0.4375 \\
+    5 & 0.7844 & 0.7000 & 0.6522 & 0.4062 & 0.8179 & 0.6476 \\
+    \hline
+    \textbf{Promedios} & 0.8088 & 0.6650 & 0.6788 & 0.3684 & 0.8283 & 0.5868 \\
+    \hline
+    \textbf{Global} & (NO) & 0.6650 & (NO) & 0.3652 & (NO) & 0.6109 \\
+    \hline
+    \end{tabular}%
+    }
+    \caption{Resultados de métricas por permutación y promedios}
+    \label{tab:resultados-permutaciones}
+\end{table}
+
+Se observa que este modelo presenta un buen desempeño en el conjunto de entrenamiento, pero su desempeño en el conjunto de validación es bastante bajo, lo que podría indicar que el modelo está sobreajustado a los datos de entrenamiento.
+
+Para la segunda parte del ejercicio, se exploraron diferentes combinaciones de hiperparámetros para el modelo de árbol de decisión, tomados de permutar los siguientes valores:
+\texttt{$\{max\_depth \in \{3, 5, \text{None}\}, criterion \in \{\text{gini}, \text{entropy}\}\}$}.
+
+Se utilizó \texttt{StratifiedKFold} con $K=5$ para la validación cruzada.
+
+En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados obtenidos para cada combinación de hiperparámetros, así como el promedio de \textit{Accuracy} para cada combinación.
+%no esta bien completa la tabla
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Altura máxima} & \textbf{Criterio de corte} & \textbf{Accuracy (training)} & \textbf{Accuracy (validación)} \\
+    \hline
+    3 & Gini & 0.8088 & 0.6600 \\
+    5 & Gini & 0.9106 & 0.6575 \\
+    Infinito & Gini & 1.0000 & 0.6700 \\
+    3 & Entropía & 0.7969 & 0.6875 \\
+    5 & Entropía & 0.8988 & 0.6600 \\
+    Infinito & Entropía & 1.0000 & 0.6725 \\
+    \hline
+    \end{tabular}
+    \caption{Resultados de las métricas de precisión para diferentes combinaciones de parámetros.}
+    \label{tab:resultados-árbol-gridsearch-1}
+\end{table}
+\section{Ejercicio 3}
+
+En esta sección se exploraron diferentes combinaciones de hiperparámetros para los modelos de arboles de decisión, \textit{KNN} y \textit{SVM} y se los comparó contra los algoritmos \textit{LDA} y \textit{GaussianNB} sin realizar una búsqueda de hiperparámetros.
+Se buscó identificar el mejor modelo de cada familia de algoritmos con el objetivo de maximizar el \textit{AUC ROC}.
+
+\subsection{Metodología} \label{subsec:metodologia}
+
+Para realizar la búsqueda de hiperparámetros y la estimación del rendimiento de los modelos se utilizó la técnica de \textit{Nested Cross Validation}, utilizando \textit{RondomizedSearchCV} para la búsqueda de hiperparámetros y, al igual que en la seccion anterior,
+se utilizó \textit{StratifiedKFold} para la creacion de los \textit{K-folds}.
+
+\textit{Nested Cross Validation} es una técnica que permite evaluar el rendimiento de un modelo de aprendizaje automático mientras se optimizan sus hiperparámetros. En este enfoque, se utilizan dos bucles de validación cruzada: uno externo para evaluar el rendimiento del modelo y otro interno para ajustar los hiperparámetros. Esto ayuda a evitar el sobreajuste
+ y proporciona una estimación más precisa del rendimiento del modelo en datos no vistos, en la figura \ref{fig:nested_cross_validation} se muestra un esquema de como se realiza este proceso.
+
+ \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/nested-kfold-cv.png}
+    \caption{Esquema de \textit{Nested Cross Validation}, donde el bucle interno se utiliza para la búsqueda de hiperparámetros y el bucle externo para la evaluación del rendimiento. (Fuente: \textit{Ajitesh Kumar, Python – Nested Cross Validation for Algorithm Selection, August 31, 2020} (\url{https://vitalflux.com/python-nested-cross-validation-algorithm-selection/}))}
+    \label{fig:nested_cross_validation}
+\end{figure}
+
+Para poder asegurar que los resultados sean reproducibles, se utilizó un valor fijo para la semilla aleatoria en la creación de los \textit{K-folds} 
+y en la búsqueda de hiperparámetros. Para asegurar una buena exploración del espacio de hiperparámetros se realizaron $100$ iteraciones de \textit{RandomizedSearchCV}  con semilla fija.
+
+En el caso de los algortimos \textit{SVM} y \textit{KNN} se aplicó una normalización de los datos, utilizando \texttt{StandardScaler} de \texttt{sklearn}, asegurando que todas las features tengan la misma escala y evitando que algunas características dominen el proceso de entrenamiento, ya que a diferencia
+de los arboles de decisión, estos algoritmos son sensibles a la escala de los datos.
+
+\vspace{0.5cm}
+A continuación se detallan los hiperparámetros utilizados junto con sus respectivos valores de prueba.
+\subsection{Arbol de decisión}
+\begin{itemize}
+    \item \texttt{max\_depth} (enteros aleatorios entre 2 y 20, None): Altura máxima del árbol, mientras mas profundo sea el árbol, más complejo será el modelo y habra mas posibilidades de sobreajusta.
+    \item \texttt{criterion} (gini, entropia): Criterio de corte,
+    \item \texttt{min\_samples\_leaf} (float obtenido de distribución uniforme entre 0 y 1): Cantidad mínima de muestras por hoja. Representa la fracción de datos a considerar sobre el total.
+    \item \texttt{min\_samples\_split} (float obtenido de distribución uniforme entre 0 y 1): Cantidad mínima de muestras para dividir un nodo. Representa la fracción de datos a considerar sobre el total
+    \item \texttt{max\_features}(sqrt, log2, None, uniform(0.0, 1.0)): Cantidad máxima de features a considerar para cada división (si tengo una función, la aplico al total de features. None toma todo, y un float toma una fracción).
+    \item \texttt{class\_weight}(balanced, None): Peso de las clases.
+\end{itemize}
+
+Para el caso del hiperparámetro \texttt{max\_depth} el rango elegido busca tratar de explorar tanto arboles cortos y profundos. 
+
+Se probaron los criterios (\texttt{criterion}) de Gini y entropia ya que, si bien ambos 
+son usados como criterios de corte para el árbol, representan cosas diferentes. Mientras Gini se puede ineterpretar como una medida de impureza al clasificar, la entropía se puede interpretar como una medida de incertidumbre.
+
+
+Los rangos de \texttt{min\_samples\_leaf} y \texttt{min\_samples\_split} tratan de cubrir todo el rango de proporciones de los datos. 
+Los rangos de \texttt{max\_features} hacen algo similar, probando con funciones más específicas para ver si hay alguna variación considerable.
+
+El hiperparámetro \texttt{class\_weight} maneja el peso asignado a cada clase, las elecciones posibles buscan estudiar si balancear los pesos a partir de la distribución de clases mejora el modelo, o si a pesar de ser un problema imbalanceado, el asignarles igual peso a
+ambas clases mejora el desempeño del árbol.
+\subsection{\textit{KNN}}
+\begin{itemize}
+    \item \texttt{n\_neighbors} (valores aleatorios de 3 a 50): Cantidad de vecinos a considerar.
+    \item \texttt{weights} (\texttt{uniform}, \texttt{distance}): Estrategia de ponderación.
+    \item \texttt{metric} (\texttt{euclidean}, \texttt{manhattan}, \texttt{minkowski}, \texttt{cosine}): Métrica de distancia.
+    \item \texttt{p} (valores aleatorios entre 1 y 4): Potencia de la métrica de Minkowski.
+    \item \texttt{algorithm} (\texttt{auto}, \texttt{ball\_tree}, \texttt{kd\_tree}, \texttt{brute}): Algoritmo de búsqueda de vecinos.
+\end{itemize}
+Para el caso de la selección de rango de \texttt{n\_neighbors}, sabiendo de antemano el tamaño del dataset de desarollo ($350$ filas)
+se decidió probar un rango suficientemente grande de vecinos, donde el mayor numero posible es $50$ lo cual equivale a un $14\%$ de los datos. 
+
+En el caso de los pesos (\texttt{weights}) se decidió probar tanto la ponderación uniforme como la ponderación por distancia, ya que en el caso de que los datos estén desbalanceados, la ponderación por distancia puede ayudar a mejorar el desempeño del modelo.
+
+Se probaron diferentes métricas (\texttt{metric}) de distancia y potencias de Minkowski (\texttt{p}) con el objetivo general de buscar variantes con mejor rendimiento.
+
+La elección de valores para el algoritmo (\texttt{algorithm}) busca explicitar los algoritmos a utilizar, ya que por defecto \textit{KNN} utiliza \texttt{auto} 
+que selecciona el mejor algoritmo, y buscamos probar todas las opciones posibles.
+\subsection{\textit{SVM}}
+\begin{itemize}
+    \item \texttt{C} (valores aleatorios entre $0.001$ y $1000$): Parámetro de regularización.
+    \item \texttt{kernel} (\texttt{linear}, \texttt{poly}, \texttt{rbf}, \texttt{sigmoid}): Tipo de kernel a utilizar.
+    \item \texttt{degree} (valores aleatorios entre $1$ y $5$): Grado del polinomio.
+    \item \texttt{gamma} (valores aleatorios entre $0.01$ y $1$): Coeficiente del kernel.
+\end{itemize}
+
+El valor de \texttt{C} se eligió de tal forma que se busque explorar tanto un modelo con alta regularización como uno con baja regularización. 
+
+Debido a que la dimensionaldiad del dataset es alta, 
+se decidió probar diferentes tipos de kernels (\texttt{kernel}), ya que el kernel lineal puede no ser el mejor para este tipo de datos. En complemento, variamos también \texttt{gamma}.
+
+El rango de valores para el hiperparámetro \texttt{degree} se eligió para poder darle libertad de complejidad al modelo en el caso del kernel polinomial.
+
+\subsection{\textit{LDA} y \textit{GaussianNB}}
+
+A pesar de que para comparar se utilizaron los algoritmos de \textit{LDA} y \textit{GaussianNB} sin realizar una búsqueda de hiperparámetros, se mencionan los posibles hiperparámetros
+que podrían ser utilizados para estos algoritmos:
+\begin{itemize}
+    \item \textsl{LDA}:
+    \begin{itemize}
+        \item \texttt{solver}: Algoritmo de optimización, se pueden probar los valores \texttt{svd}, \texttt{lsqr} y \texttt{eigen}.
+        \item \texttt{shrinkage}: Método de regularización, se pueden probar los valores \texttt{auto} y \texttt{None}.
+        \item \texttt{tol}: Tolerancia para la convergencia, se pueden probar valores aleatorios entre $0.0001$ y $0.1$.
+    \end{itemize}
+    \item \textsl{GaussianNB}:
+    \begin{itemize}
+        \item \texttt{var\_smoothing}: Parámetro de suavizado de varianza, se pueden probar valores aleatorios entre $1e-9$ y $1e-1$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Resultados}
+En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos para cada modelo, junto con el promedio del \textit{AUC ROC} y su desviación estandar. Obtenidos a partir del método
+ de \textit{Repeated-KFold NestedCV} mencionado en la seccion \ref{subsec:metodologia}.
+
+ \begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|p{12cm}|c|}
+    \hline
+    \textbf{Modelo} & \textbf{Mejores hiperparámetros} & \textbf{AUC ROC} \\
+    \hline
+    Árbol de decisión &
+    \begin{tabular}[t]{@{}l@{}}
+    \texttt{class\_weight}=\texttt{balanced}, \texttt{criterion}=\texttt{entropy}, \texttt{max\_depth}=6, \\
+    \texttt{max\_features}=None, \texttt{min\_samples\_leaf}=0.168, \texttt{min\_samples\_split}=0.219
+    \end{tabular} & 0.602 ± 0.067 \\
+    \hline
+    KNN &
+    \begin{tabular}[t]{@{}l@{}}
+    \texttt{algorithm}=\texttt{brute}, \texttt{metric}=\texttt{cosine}, \\
+    \texttt{n\_neighbors}=12, \texttt{weights}=\texttt{distance}
+    \end{tabular} & 0.857 ± 0.044 \\
+    \hline
+    SVM &
+    \begin{tabular}[t]{@{}l@{}}
+    \texttt{C}=34.143, \texttt{coef0}=0.596, \texttt{degree}=2, \\
+    \texttt{gamma}=0.043, \texttt{kernel}=\texttt{poly}
+    \end{tabular} & 0.844 ± 0.045 \\
+    \hline
+    LDA &
+    Modelo base (default) & 0.724 ± 0.055 \\
+    \hline
+    GaussianNB & Modelo base (default) & 0.747 ± 0.038 \\
+    \hline
+    \end{tabular}
+    }
+    \caption{\textit{AUC ROC} de los modelos probados junto con sus mejores hiperparámetros.}
+    \label{tab:resultados-modelos}
+\end{table}
+
+ Se observa que el mejor modelo en terminos de \textit{AUC ROC} es \textit{KNN} con 12 vecinos, seguido por \textit{SVM} con un kernel polinomico de grado 4. Esto era esperable, 
+ ya que tanto \textit{SVM} como \textit{KNN} son algortimos que pueden captar relaciones no lineales en los datos.
+ \section{Ejercicio 4}
+ \subsection*{Ejercicio 4.1}
+ Primero realizamos unas curvas de complejidad para arboles de decisión y SVM variando el hiperparámetro $C$ y $max\_depth$ respectivamente obteniendo los siguientes gráficos:
+ \begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/curva_de_aprendizaje_-_árbol_de_decisión.png}
+        \caption{(a) Árbol de decisión}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/curva_de_aprendizaje_-_SVM.png}
+        \caption{(b) SVM}
+    \end{minipage}
+    \caption{Curvas de complejidad: (a) Árbol de decisión y (b) SVM.}
+    \label{fig:curvas-complejidad}
+\end{figure}
+
+
+ Para el árbol de decisión se utilizaron hiperparámetros detallados en el ejercicio 3 pero barriendo los posibles valores de $max\_depth$ en el intervalo $[1,20)$. Se observa que a medida que la profundida aumenta el árbol tiende a overffitear aumentando la varianza del modelo, esto es debido a que si consideramos nuevas instancias $x_i$ las predicciones sobre $x_i$ van a tener mucha varianza debido a que el modelo se ajusto demasiado a un patron en particular. Cuando la profundida es demasiado baja el modelo no se ajusta lo suficientemente bien a los datos de entrenamiento produciendo un bias alto.\newline
+ Por otro lado, para SVM se utilizaron los hiperparámetros detallados en el ejercicio 3 y variando el parametro $C$ en el intervalo $(0.1,15)$.\newline
+ \subsection*{Ejercicio 4.2}
+ En este ejercicio se nos pide que grafiquemos las curvas de aprendizaje para los modelos de SVM, Arboles de decisión y LDA, los gráficos obtenidos fueron los siguientes: \begin{figure}[H]
+     \centering
+     \includegraphics[width=1\linewidth]{img/curva_de_aprendizaje_-_svm.png}
+     \caption{Curvas de aprendizaje para los distintos modelos}
+     \label{fig:enter-label}
+ \end{figure}
+ \subsection*{Ejercicio 4.3}
+ El parametro max\_features de RandomForestClassifier proporciona una cota superior a la cantidad de features considerados a la hora de construir cada árbol del bosque, es decir, si max\_features=10 entonces en cada division se van a considerar 10 features al azar y elegir como divisor al optimo segun el criterio de division. Para nuestro analisis consideramos las proporciones {0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1} de cantidad de features y realizamos una curva de complejidad obteniendo lo siguiente: \begin{figure}[h!]
+     \centering
+     \includegraphics[width=0.8\linewidth]{img/curva_de_aprendizaje_-_random_forest.png}
+     \caption{Curva de complejidad analizando $max\_features$ para Random Forest}
+     \label{curva de complejidad random forest}
+ \end{figure}
+ En la figura observamos como el train\_score siempre es 1, esto se explica con que los arboles usados en randomforest tienen altura indefinida por lo que son flexibles para adaptarse a los datos de entrenamiento y overfittear. Por otro lado, en el AUCROC del validation set observamos que los valores oscilan entre 0.8 y 0.75 por lo que nos indica que el parametro max\_features no parece influir en la AUCROC de validacion, esto puede ser por la baja correlacion que hay entre los features, para observar esto calculamos la matriz de correlacion para los features y en el siguiente heat map se observa dicha matriz para los primeros 10 features: 
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=0.8\linewidth]{img/correlacion_top20.png}
+     \caption{Matriz de Correlacion para los primeros 10 features}
+     \label{heat_map_correlacion}
+ \end{figure}
+Dado la baja correlacion entre features cada subconjunto seleccionado para hacer el split en los arboles puede aportar igual cantidad de informacion por lo que la performance no varia significativamente al variar el parametro max\_features
+ 
+
+\section{Ejercicio 5}
+En base a todo lo anteriormente mencionado, se decide utilizar el modelo de \textit{SVM} con kernel polinómico de grado 4 para realizar la estimación del \textit{AUC ROC} a reportar sobre el conjunto de evaluacion que se separó en el ejercicio 1.
+
+\section{Ejercicio 6 (Conclusión)}
+Resuma los hallazgos principales y las conclusiones del informe.
+
+\end{document}
