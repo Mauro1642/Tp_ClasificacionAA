@@ -1,3 +1,7 @@
+.venv
+.vscode
+
+
 imagenes/*
 
 ## Core latex/pdflatex auxiliary files:

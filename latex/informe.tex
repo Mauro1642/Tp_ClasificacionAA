@@ -109,12 +109,12 @@ En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados 
     \hline
     \textbf{Altura máxima} & \textbf{Criterio de corte} & \textbf{Accuracy (training)} & \textbf{Accuracy (validación)} \\
     \hline
-    3 & Gini & 0.8088 & 0.6600 \\
-    5 & Gini & 0.9106 & 0.6575 \\
-    Infinito & Gini & 1.0000 & 0.6700 \\
+    3 & Gini & 0.8088 & 0.6650 \\
+    5 & Gini & 0.9100 & 0.6500 \\
+    Infinito & Gini & 1.0000 & 0.6300 \\
     3 & Entropía & 0.7969 & 0.6875 \\
-    5 & Entropía & 0.8988 & 0.6600 \\
-    Infinito & Entropía & 1.0000 & 0.6725 \\
+    5 & Entropía & 0.8988 & 0.6700 \\
+    Infinito & Entropía & 1.0000 & 0.6450 \\
     \hline
     \end{tabular}
     \caption{Resultados de las métricas de precisión para diferentes combinaciones de parámetros.}
@@ -231,9 +231,9 @@ En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos pa
     \hline
     Árbol de decisión &
     \begin{tabular}[t]{@{}l@{}}
-    \texttt{class\_weight}=\texttt{balanced}, \texttt{criterion}=\texttt{entropy}, \texttt{max\_depth}=6, \\
+    \texttt{class\_weight}=\texttt{balanced}, \texttt{criterion}=\texttt{entropy}, \texttt{max\_depth}=11, \\
     \texttt{max\_features}=None, \texttt{min\_samples\_leaf}=0.168, \texttt{min\_samples\_split}=0.219
-    \end{tabular} & 0.602 ± 0.067 \\
+    \end{tabular} & 0.604 ± 0.062 \\
     \hline
     KNN &
     \begin{tabular}[t]{@{}l@{}}
@@ -243,9 +243,9 @@ En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos pa
     \hline
     SVM &
     \begin{tabular}[t]{@{}l@{}}
-    \texttt{C}=34.143, \texttt{coef0}=0.596, \texttt{degree}=2, \\
-    \texttt{gamma}=0.043, \texttt{kernel}=\texttt{poly}
-    \end{tabular} & 0.844 ± 0.045 \\
+    \texttt{C}=0.001, \texttt{coef0}=0.330, \texttt{degree}=4, \\
+    \texttt{gamma}=scale, \texttt{kernel}=\texttt{poly}
+    \end{tabular} & 0.851 ± 0.039 \\
     \hline
     LDA &
     Modelo base (default) & 0.724 ± 0.055 \\
@@ -351,6 +351,7 @@ En la figura \ref{fig:aprendizaje_random_forest} vemos la curva de aprendizaje d
 
 \section{Ejercicio 5}
 Basándonos en todo lo anteriormente mencionado, se decide utilizar el modelo de \textit{SVM} con kernel polinómico de grado 4 para realizar la estimación del \textit{AUC ROC} a reportar sobre el conjunto de evaluación que se separó en el ejercicio 1.
+La estimación del AUCROC que se obtuvo fue: $0.8357$.
 
 \section{Ejercicio 6 (Conclusión)}
 Resuma los hallazgos principales y las conclusiones del informe.
