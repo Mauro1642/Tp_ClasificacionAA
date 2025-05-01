@@ -127,9 +127,9 @@ Se buscó identificar el mejor modelo de cada familia de algoritmos con el objet
 
 \subsection{Metodología} \label{subsec:metodologia}
 
-Para realizar la búsqueda de hiperparámetros y la estimación del rendimiento de los modelos se utilizó la técnica de \textit{Nested Cross Validation}, utilizando \textit{RondomizedSearchCV} para la búsqueda de hiperparámetros y, al igual que en la seccion anterior,
-se utilizó \textit{StratifiedKFold} para la creacion de los \textit{K-folds}.
-
+Para realizar la búsqueda de hiperparámetros y la estimación del rendimiento de los modelos se utilizó la técnica de \textit{Nested Cross Validation}, utilizando \textit{RondomizedSearchCV} para la búsqueda de hiperparámetros y para la creacion del loop expeterior 
+se utiozó \textit{RepeatedStratifiedKFold} de \textit{sklearn}, con esto se repitio $10$ veces \textit{Nested Cross Validation}. Segun este \href{https://arxiv.org/pdf/1811.12808}{paper}, la estimacion obtenida luego de apicar \textit{Nested Cross Validation} se puede considerar
+cercana a la estimacion real del modelo, por lo que se repite $10$ veces para obtener una estimacion mas robusta y poder selecconar el mejor modelo.
 \textit{Nested Cross Validation} es una técnica que permite evaluar el rendimiento de un modelo de aprendizaje automático mientras se optimizan sus hiperparámetros. En este enfoque, se utilizan dos bucles de validación cruzada: uno externo para evaluar el rendimiento del modelo y otro interno para ajustar los hiperparámetros. Esto ayuda a evitar el sobreajuste
  y proporciona una estimación más precisa del rendimiento del modelo en datos no vistos, en la figura \ref{fig:nested_cross_validation} se muestra un esquema de como se realiza este proceso.
 
@@ -182,7 +182,7 @@ se decidió probar un rango suficientemente grande de vecinos, donde el mayor nu
 
 En el caso de los pesos (\texttt{weights}) se decidió probar tanto la ponderación uniforme como la ponderación por distancia, ya que en el caso de que los datos estén desbalanceados, la ponderación por distancia puede ayudar a mejorar el desempeño del modelo.
 
-Se probaron diferentes métricas (\texttt{metric}) de distancia y potencias de Minkowski (\texttt{p}) con el objetivo general de buscar variantes con mejor rendimiento.
+Se probaron diferentes métricas (\texttt{metric}), se eligieron las más comunes y se incluyó \texttt{cosine} para ver si la distancia angular entre los puntos mejora el desempeño del modelo.
 
 La elección de valores para el algoritmo (\texttt{algorithm}) busca explicitar los algoritmos a utilizar, ya que por defecto \textit{KNN} utiliza \texttt{auto} 
 que selecciona el mejor algoritmo, y buscamos probar todas las opciones posibles.
@@ -192,6 +192,7 @@ que selecciona el mejor algoritmo, y buscamos probar todas las opciones posibles
     \item \texttt{kernel} (\texttt{linear}, \texttt{poly}, \texttt{rbf}, \texttt{sigmoid}): Tipo de kernel a utilizar.
     \item \texttt{degree} (valores aleatorios entre $1$ y $5$): Grado del polinomio.
     \item \texttt{gamma} (valores aleatorios entre $0.01$ y $1$): Coeficiente del kernel.
+    \item \texttt{coef0} (valores aleatorios entre $0.001$ y $1000$): Término independiente en el kernel polinómico y sigmoide.
 \end{itemize}
 
 El valor de \texttt{C} se eligió de tal forma que se busque explorar tanto un modelo con alta regularización como uno con baja regularización. 
@@ -199,7 +200,8 @@ El valor de \texttt{C} se eligió de tal forma que se busque explorar tanto un m
 Debido a que la dimensionaldiad del dataset es alta, 
 se decidió probar diferentes tipos de kernels (\texttt{kernel}), ya que el kernel lineal puede no ser el mejor para este tipo de datos. En complemento, variamos también \texttt{gamma}.
 
-El rango de valores para el hiperparámetro \texttt{degree} se eligió para poder darle libertad de complejidad al modelo en el caso del kernel polinomial.
+El rango de valores para el hiperparámetro \texttt{degree} se eligió para poder darle libertad de complejidad al modelo en el caso del kernel polinomial, asi como el rango de \texttt{coef0} para el kernel polinómico y sigmoide,
+que permite ajustar la influencia del término independiente en el modelo.
 
 \subsection{\textit{LDA} y \textit{GaussianNB}}
 
@@ -308,9 +310,8 @@ Dado la baja correlacion entre features cada subconjunto seleccionado para hacer
  
 
 \section{Ejercicio 5}
-En base a todo lo anteriormente mencionado, se decide utilizar el modelo de \textit{SVM} con kernel polinómico de grado 4 para realizar la estimación del \textit{AUC ROC} a reportar sobre el conjunto de evaluacion que se separó en el ejercicio 1.
+En base a todo lo anteriormente mencionado, se decide utilizar el modelo de \textit{KNN} para estimar el valor de \textit{AUC ROC} a reportar sobre el conjunto de evaluacion que se separó en el ejercicio 1. 
 
 \section{Ejercicio 6 (Conclusión)}
-Resuma los hallazgos principales y las conclusiones del informe.
 
 \end{document}
