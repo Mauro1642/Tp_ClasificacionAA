@@ -120,6 +120,9 @@ En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados 
     \caption{Resultados de las métricas de precisión para diferentes combinaciones de parámetros.}
     \label{tab:resultados-árbol-gridsearch-1}
 \end{table}
+
+De ambas tablas se puede ver que los valores obtenidos tanto para Accuracy como para AUC ROC no difieren mucho de los que se obtendrían usando un DummyClassifier, el cual clasifica a las instancias por la clase mayoritaria. Como la clase mayorataria representa el 70 $\%$ de los datos, y se supone que estamos entrenando y validando en sets cuya distribución de etiquetas respeta el porcentaje inicial, se observa que obtenemos valores muy parecidos a este para el Accuracy. Y en cuanto a la métrica AUC ROC se obtienen valores cercanos $0.5$, es decir, la cota inferior de la misma y el valor que se obtendría con este clasificador naive.
+
 \section{Ejercicio 3}
 
 En esta sección se exploraron diferentes combinaciones de hiperparámetros para los modelos de árboles de decisión, \textit{KNN} y \textit{SVM} y se los comparó contra los algoritmos \textit{LDA} y \textit{GaussianNB} sin realizar una búsqueda de hiperparámetros.
