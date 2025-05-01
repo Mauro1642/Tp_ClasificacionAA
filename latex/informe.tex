@@ -38,10 +38,10 @@
     {\Large
     \begin{tabular}{l c r}
         Dante Culaciati & 351/22 & mellidante@gmail.com \\
-        Mauro Chavez & ?? & a@gmail.com \\
-        Iván Lewkovicz & ?? & a@gmail.com \\
-        Santiago Drelewicz & ?? & a@gmail.com \\
-        Matías Torrez & ?? & a@gmail.com \\
+        Mauro Chavez & 23/21 & mauchacf@gmail.com \\
+        Iván Lewkovicz & 124/21 & ivanlewkowicz@hotmail.com \\
+        Santiago Drelewicz & 286/20 & santidrelewicz2000@gmail.com \\
+        Matías Torrez & 625/22 & matiastorrez@gmail.com \\
     \end{tabular}
     }
 
@@ -86,7 +86,7 @@ obtenido al calcular las métricas utilizando el conjunto de predicciones formad
     \hline
     \textbf{Promedios} & 0.8088 & 0.6650 & 0.6788 & 0.3684 & 0.8283 & 0.5868 \\
     \hline
-    \textbf{Global} & (NO) & 0.6650 & (NO) & 0.3652 & (NO) & 0.6109 \\
+    \textbf{Global} & --- & 0.6650 & --- & 0.3652 & --- & 0.6109 \\
     \hline
     \end{tabular}%
     }
@@ -109,16 +109,16 @@ En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados 
     \hline
     \textbf{Altura máxima} & \textbf{Criterio de corte} & \textbf{Accuracy (training)} & \textbf{Accuracy (validación)} \\
     \hline
-    3 & Gini & 0.8088 & 0.6650 \\
-    5 & Gini & 0.9100 & 0.6500 \\
-    Infinito & Gini & 1.0000 & 0.6300 \\
+    3 & Gini & 0.8088 & 0.6600 \\
+    5 & Gini & 0.9112 & 0.6575 \\
+    Infinito & Gini & 1.0000 & 0.6475 \\
     3 & Entropía & 0.7969 & 0.6875 \\
-    5 & Entropía & 0.8988 & 0.6700 \\
-    Infinito & Entropía & 1.0000 & 0.6450 \\
+    5 & Entropía & 0.8988 & 0.6600 \\
+    Infinito & Entropía & 1.0000 & 0.6500 \\
     \hline
     \end{tabular}
     \caption{Resultados de las métricas de precisión para diferentes combinaciones de parámetros.}
-    \label{tab:resultados-árbol-gridsearch-1}
+    \label{tab:resultados-árbol-gridsearch-2}
 \end{table}
 
 De ambas tablas se puede ver que los valores obtenidos tanto para \textit{Accuracy} como para \textit{AUC ROC} no difieren mucho de los que se obtendrían usando un \textit{DummyClassifier}, 
@@ -238,9 +238,9 @@ En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos pa
     \hline
     Árbol de decisión &
     \begin{tabular}[t]{@{}l@{}}
-    \texttt{class\_weight}=\texttt{balanced}, \texttt{criterion}=\texttt{entropy}, \texttt{max\_depth}=11, \\
+    \texttt{class\_weight}=\texttt{balanced}, \texttt{criterion}=\texttt{entropy}, \texttt{max\_depth}=5, \\
     \texttt{max\_features}=None, \texttt{min\_samples\_leaf}=0.168, \texttt{min\_samples\_split}=0.219
-    \end{tabular} & 0.604 ± 0.062 \\
+    \end{tabular} & 0.598 ± 0.063 \\
     \hline
     KNN &
     \begin{tabular}[t]{@{}l@{}}
@@ -250,9 +250,9 @@ En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos pa
     \hline
     SVM &
     \begin{tabular}[t]{@{}l@{}}
-    \texttt{C}=0.001, \texttt{coef0}=0.330, \texttt{degree}=4, \\
-    \texttt{gamma}=scale, \texttt{kernel}=\texttt{poly}
-    \end{tabular} & 0.851 ± 0.039 \\
+    \texttt{C}=60.153, \texttt{coef0}=3.310, \texttt{degree}=4, \\
+    \texttt{gamma}=0.138, \texttt{kernel}=\texttt{poly}
+    \end{tabular} & 0.852 ± 0.043 \\
     \hline
     LDA &
     Modelo base (default) & 0.724 ± 0.055 \\
@@ -353,8 +353,33 @@ Con respecto al validation score se podría decir que parece haber una tendencia
 
 \section{Ejercicio 5}
 Basándonos en todo lo anteriormente mencionado, se decide utilizar el modelo de \textit{SVM} con kernel polinómico de grado 4 para realizar la estimación del \textit{AUC ROC} a reportar sobre el conjunto de evaluación que se separó en el ejercicio 1.
-La estimación del AUCROC que se obtuvo fue: $0.8357$.
+La estimación del AUCROC que se obtuvo fue: $0.8669$.
 
 \section{Ejercicio 6 (Conclusión)}
+Como conclusión general del trabajo se pueden mencionar los siguientes ítems:
+\begin{itemize}
+    \item Trabajar con pocos datos limita el estudio de la evolución de algunos modelos en función del tamaño de
+    los datos de entrenamiento.
+    \item La alta dimensionalidad del espacio de features limita el estudio de los patrones subyacentes en la distribución de los datos, quizás
+     alguna técnica de reducción de dimensionalidad hubiera sido útil.
+    \item Algo más general, pero que también aplica en este trabajo: tener total desconocimiento del impacto de
+    cada feature sobre el problema real limita a ``tratar'' cada feature de igual forma.
+\end{itemize}
+
+En cuanto a problemáticas/conclusiones sobre cada inciso en particular del trabajo es posible destacar la
+dificultad encontrada para seleccionar de manera adecuada la gama de hiperparámetros a estudiar para cada
+modelo, muchos de los posibles valores de hiperparámetros estudiados fueron seleccionados con el fin de explorar
+todas las posibilidades del respectivo hiperparametro, ya que en algunos casos no eran muchas.
+
+Para algunos
+hiperparámetros como \textit{C} en SVM o \textit{max\_depth} en Árboles de decisión se escogieron sus dominios de
+analisis en base a lo solicitado en el ejercicio 2) y a nociones intuitivas relacionadas a la cantidad de datos y el
+efecto de dichos hiperparámetros sobre los modelos. 
+
+En relación a la división del dataset, analizar la distribución
+de las clases fue importante para lograr entender el desbalance, natural o no, de las clases. Sobre la base de esto se
+decidió hacer las divisiones de forma tal que tanto en el conjunto de desarrollo y en el conjunto de testeo la
+distribución sea respetada. Las proporciones escogidas fueron basadas en un criterio, con otra proporción
+tenemos muy pocos datos de desarrollo o muy pocos de testeo.
 
 \end{document}
