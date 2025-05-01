@@ -1,6 +1,6 @@
 \documentclass[a4paper,10pt]{article}
 
-\usepackage[a4paper, margin=1cm]{geometry}
+\usepackage[a4paper, margin=2cm]{geometry}
 \usepackage[spanish]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx} % Required for inserting images
@@ -96,7 +96,7 @@ obtenido al calcular las métricas utilizando el conjunto de predicciones formad
 
 Se observa que este modelo presenta un buen desempeño en el conjunto de entrenamiento, pero su desempeño en el conjunto de validación es bastante bajo, lo que podría indicar que el modelo está sobreajustado a los datos de entrenamiento.
 
-Para la segunda parte del ejercicio, se exploraron diferentes combinaciones de hiperparámetros para el modelo de árbol de decisión, tomados de permutar los siguientes valores:
+Para la segúnda parte del ejercicio, se exploraron diferentes combinaciones de hiperparámetros para el modelo de árbol de decisión, tomados de permutar los siguientes valores:
 \texttt{$\{max\_depth \in \{3, 5, \text{None}\}, criterion \in \{\text{gini}, \text{entropy}\}\}$}.
 
 Se utilizó \texttt{StratifiedKFold} con $K=5$ para la validación cruzada.
@@ -122,7 +122,7 @@ En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados 
 \end{table}
 \section{Ejercicio 3}
 
-En esta sección se exploraron diferentes combinaciones de hiperparámetros para los modelos de arboles de decisión, \textit{KNN} y \textit{SVM} y se los comparó contra los algoritmos \textit{LDA} y \textit{GaussianNB} sin realizar una búsqueda de hiperparámetros.
+En esta sección se exploraron diferentes combinaciones de hiperparámetros para los modelos de árboles de decisión, \textit{KNN} y \textit{SVM} y se los comparó contra los algoritmos \textit{LDA} y \textit{GaussianNB} sin realizar una búsqueda de hiperparámetros.
 Se buscó identificar el mejor modelo de cada familia de algoritmos con el objetivo de maximizar el \textit{AUC ROC}.
 
 \subsection{Metodología} \label{subsec:metodologia}
@@ -131,7 +131,7 @@ Para realizar la búsqueda de hiperparámetros y la estimación del rendimiento 
 se utilizó \textit{StratifiedKFold} para la creacion de los \textit{K-folds}.
 
 \textit{Nested Cross Validation} es una técnica que permite evaluar el rendimiento de un modelo de aprendizaje automático mientras se optimizan sus hiperparámetros. En este enfoque, se utilizan dos bucles de validación cruzada: uno externo para evaluar el rendimiento del modelo y otro interno para ajustar los hiperparámetros. Esto ayuda a evitar el sobreajuste
- y proporciona una estimación más precisa del rendimiento del modelo en datos no vistos, en la figura \ref{fig:nested_cross_validation} se muestra un esquema de como se realiza este proceso.
+ y proporciona una estimación más precisa del rendimiento del modelo en datos no vistos. En la figura \ref{fig:nested_cross_validation} se muestra un esquema de como se realiza este proceso.
 
  \begin{figure}[H]
     \centering
@@ -144,7 +144,7 @@ Para poder asegurar que los resultados sean reproducibles, se utilizó un valor 
 y en la búsqueda de hiperparámetros. Para asegurar una buena exploración del espacio de hiperparámetros se realizaron $100$ iteraciones de \textit{RandomizedSearchCV}  con semilla fija.
 
 En el caso de los algortimos \textit{SVM} y \textit{KNN} se aplicó una normalización de los datos, utilizando \texttt{StandardScaler} de \texttt{sklearn}, asegurando que todas las features tengan la misma escala y evitando que algunas características dominen el proceso de entrenamiento, ya que a diferencia
-de los arboles de decisión, estos algoritmos son sensibles a la escala de los datos.
+de los árboles de decisión, estos algoritmos son sensibles a la escala de los datos.
 
 \vspace{0.5cm}
 A continuación se detallan los hiperparámetros utilizados junto con sus respectivos valores de prueba.
@@ -158,7 +158,7 @@ A continuación se detallan los hiperparámetros utilizados junto con sus respec
     \item \texttt{class\_weight}(balanced, None): Peso de las clases.
 \end{itemize}
 
-Para el caso del hiperparámetro \texttt{max\_depth} el rango elegido busca tratar de explorar tanto arboles cortos y profundos. 
+Para el caso del hiperparámetro \texttt{max\_depth} el rango elegido busca tratar de explorar tanto árboles cortos y profundos. 
 
 Se probaron los criterios (\texttt{criterion}) de Gini y entropia ya que, si bien ambos 
 son usados como criterios de corte para el árbol, representan cosas diferentes. Mientras Gini se puede ineterpretar como una medida de impureza al clasificar, la entropía se puede interpretar como una medida de incertidumbre.
@@ -262,49 +262,74 @@ En la tabla \ref{tab:resultados-modelos} se muestran los resultados obtenidos pa
  ya que tanto \textit{SVM} como \textit{KNN} son algortimos que pueden captar relaciones no lineales en los datos.
  \section{Ejercicio 4}
  \subsection*{Ejercicio 4.1}
- Primero realizamos unas curvas de complejidad para arboles de decisión y SVM variando el hiperparámetro $C$ y $max\_depth$ respectivamente obteniendo los siguientes gráficos:
+ Primero realizamos unas curvas de complejidad para árboles de decisión y SVM variando el hiperparámetro $C$ y $max\_depth$ respectivamente obteniendo la figura \ref{fig:curvas-complejidad}.
  \begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{img/curva_de_aprendizaje_-_árbol_de_decisión.png}
-        \caption{(a) Árbol de decisión}
+        \includegraphics[width=\linewidth]{img/val_curve_max_depth.png}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{img/curva_de_aprendizaje_-_SVM.png}
-        \caption{(b) SVM}
+        \includegraphics[width=\linewidth]{img/val_curve_C.png}
     \end{minipage}
-    \caption{Curvas de complejidad: (a) Árbol de decisión y (b) SVM.}
+    \caption{Curvas de complejidad: Árbol de decisión y SVM.}
     \label{fig:curvas-complejidad}
 \end{figure}
 
 
- Para el árbol de decisión se utilizaron hiperparámetros detallados en el ejercicio 3 pero barriendo los posibles valores de $max\_depth$ en el intervalo $[1,20)$. Se observa que a medida que la profundida aumenta el árbol tiende a overffitear aumentando la varianza del modelo, esto es debido a que si consideramos nuevas instancias $x_i$ las predicciones sobre $x_i$ van a tener mucha varianza debido a que el modelo se ajusto demasiado a un patron en particular. Cuando la profundida es demasiado baja el modelo no se ajusta lo suficientemente bien a los datos de entrenamiento produciendo un bias alto.\newline
- Por otro lado, para SVM se utilizaron los hiperparámetros detallados en el ejercicio 3 y variando el parametro $C$ en el intervalo $(0.1,15)$.\newline
- \subsection*{Ejercicio 4.2}
- En este ejercicio se nos pide que grafiquemos las curvas de aprendizaje para los modelos de SVM, Arboles de decisión y LDA, los gráficos obtenidos fueron los siguientes: \begin{figure}[H]
-     \centering
-     \includegraphics[width=1\linewidth]{img/curva_de_aprendizaje_-_svm.png}
-     \caption{Curvas de aprendizaje para los distintos modelos}
-     \label{fig:enter-label}
- \end{figure}
+ Para el árbol de decisión se utilizaron los hiperparámetros detallados en el ejercicio 3 (ver tabla \ref{tab:resultados-modelos}), pero barriendo los posibles valores de $max\_depth$ en el intervalo $[1,50]$. 
+ Se observa que a medida que la profundidad aumenta el árbol tiende a overffitear, aumentando la varianza del modelo, debido a que si consideramos nuevas instancias $x_i$ las predicciones sobre $x_i$ van a tener mucha varianza ya que el modelo se ajustó demasiado a un patrón en particular. Cuando la profundidad es demasiado baja el modelo no se ajusta lo suficientemente bien a los datos de entrenamiento produciendo un sesgo alto.
+
+Por otro lado, para SVM se utilizaron los hiperparámetros detallados en el ejercicio 3 y variando el parámetro $C$ en el intervalo $[0.001, 100]$.
+C controla el equilibrio entre sesgo y varianza. Cuando C es bajo, el modelo permite más errores en el entrenamiento a cambio de una mayor generalización, lo que suele implicar alto sesgo y baja varianza. En cambio, un C alto obliga al modelo a clasificar correctamente casi todos los puntos del entrenamiento, lo que reduce el sesgo pero aumenta la varianza y el riesgo de overfitting.
+\subsection*{Ejercicio 4.2}
+En este ejercicio se nos pide que grafiquemos las curvas de aprendizaje para los modelos de SVM, árboles de decisión y LDA. Los gráficos obtenidos se pueden ver en la figura \ref{fig:aprendizaje_modelos}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/curva_de_aprendizaje_-_svm.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/curva_de_aprendizaje_-_árbol_de_decisión.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/curva_de_aprendizaje_-_lda.png}
+    \end{minipage}
+    \caption{Curvas de aprendizaje para los modelos de SVM, Árbol de decisión y LDA.}
+    \label{fig:aprendizaje_modelos}
+\end{figure}
+
+
  \subsection*{Ejercicio 4.3}
- El parametro max\_features de RandomForestClassifier proporciona una cota superior a la cantidad de features considerados a la hora de construir cada árbol del bosque, es decir, si max\_features=10 entonces en cada division se van a considerar 10 features al azar y elegir como divisor al optimo segun el criterio de division. Para nuestro analisis consideramos las proporciones {0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1} de cantidad de features y realizamos una curva de complejidad obteniendo lo siguiente: \begin{figure}[h!]
+ El parámetro \texttt{max\_features} de \textit{RandomForestClassifier} proporciona una cota superior a la cantidad de features considerados a la hora de construir cada árbol del bosque (en nuestro caso, qué porcentaje de los features se usa). 
+ Para nuestro análisis consideramos las proporciones $\{0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1\}$ de cantidad de features y realizamos una curva de complejidad obteniendo la figura \ref{fig:complejidad_random_forest}.
+ \begin{figure}[h!]
      \centering
-     \includegraphics[width=0.8\linewidth]{img/curva_de_aprendizaje_-_random_forest.png}
+     \includegraphics[width=0.8\linewidth]{img/val_curve_max_features.png}
      \caption{Curva de complejidad analizando $max\_features$ para Random Forest}
-     \label{curva de complejidad random forest}
+     \label{fig:complejidad_random_forest}
  \end{figure}
- En la figura observamos como el train\_score siempre es 1, esto se explica con que los arboles usados en randomforest tienen altura indefinida por lo que son flexibles para adaptarse a los datos de entrenamiento y overfittear. Por otro lado, en el AUCROC del validation set observamos que los valores oscilan entre 0.8 y 0.75 por lo que nos indica que el parametro max\_features no parece influir en la AUCROC de validacion, esto puede ser por la baja correlacion que hay entre los features, para observar esto calculamos la matriz de correlacion para los features y en el siguiente heat map se observa dicha matriz para los primeros 10 features: 
+
+ Podemos ver que el train\_score siempre es 1. Esto se explica con que los árboles usados en \textit{RandomForest} tienen altura indefinida, por lo que son flexibles para adaptarse a los datos de entrenamiento y overfittear. 
+ Por otro lado, en el AUCROC del validation set observamos que los valores oscilan entre 0.8 y 0.75, lo que nos indica que el parámetro \textit{max\_features} no parece influir en la AUCROC de validación. Esto puede deberse a la baja correlación que hay entre los features. 
+ Para observarlo calculamos la matriz de correlación para los features y en la figura \ref{fig:heat_map_correlacion} se observa dicha matriz para los primeros 20 features: 
+
  \begin{figure}[H]
      \centering
      \includegraphics[width=0.8\linewidth]{img/correlacion_top20.png}
-     \caption{Matriz de Correlacion para los primeros 10 features}
-     \label{heat_map_correlacion}
+     \caption{Matriz de correlación para los primeros 20 features}
+     \label{fig:heat_map_correlación}
  \end{figure}
-Dado la baja correlacion entre features cada subconjunto seleccionado para hacer el split en los arboles puede aportar igual cantidad de informacion por lo que la performance no varia significativamente al variar el parametro max\_features
+
+Dada la baja correlación entre features, cada subconjunto seleccionado para hacer el split en los árboles puede aportar igual cantidad de información, por lo que la performance no varía significativamente al variar el parámetro \textit{max\_features}.
  
 
 \section{Ejercicio 5}
