@@ -1,6 +1,6 @@
 \documentclass[a4paper,10pt]{article}
 
-\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage[a4paper, margin=1.5cm]{geometry}
 \usepackage[spanish]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx} % Required for inserting images
@@ -121,7 +121,9 @@ En la tabla \ref{tab:resultados-árbol-gridsearch-1} se muestran los resultados 
     \label{tab:resultados-árbol-gridsearch-1}
 \end{table}
 
-De ambas tablas se puede ver que los valores obtenidos tanto para Accuracy como para AUC ROC no difieren mucho de los que se obtendrían usando un DummyClassifier, el cual clasifica a las instancias por la clase mayoritaria. Como la clase mayorataria representa el 70 $\%$ de los datos, y se supone que estamos entrenando y validando en sets cuya distribución de etiquetas respeta el porcentaje inicial, se observa que obtenemos valores muy parecidos a este para el Accuracy. Y en cuanto a la métrica AUC ROC se obtienen valores cercanos $0.5$, es decir, la cota inferior de la misma y el valor que se obtendría con este clasificador naive.
+De ambas tablas se puede ver que los valores obtenidos tanto para \textit{Accuracy} como para \textit{AUC ROC} no difieren mucho de los que se obtendrían usando un \textit{DummyClassifier}, 
+que clasifica a las instancias por la clase mayoritaria. Como la clase mayoritaria representa el 70$\%$ de los datos, y se supone que estamos entrenando y validando en sets cuya distribución de etiquetas respeta el porcentaje inicial, se observa que obtenemos valores
+ muy parecidos a este para el \textit{Accuracy}. Y en cuanto a la métrica \textit{AUC ROC} se obtienen valores cercanos $0.5$, es decir, su cota inferior, y el valor que se obtendría con este clasificador naive.
 
 \section{Ejercicio 3}
 
