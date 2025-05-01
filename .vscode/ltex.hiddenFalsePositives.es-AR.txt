@@ -1,0 +1,2 @@
+{"rule":"MORFOLOGIK_RULE_ES","sentence":"^\\QAprendizaje Automático I Trabajo Práctico I 1C 2025\\E$"}
+{"rule":"MORFOLOGIK_RULE_ES","sentence":"^\\QDante Culaciati 351/22 mellidante@gmail.com Mauro Chavez ?? a@gmail.com Iván Lewkovicz ?? a@gmail.com Santiago Drelewicz ?? a@gmail.com Matías Torrez ?? a@gmail.com\\E$"}
