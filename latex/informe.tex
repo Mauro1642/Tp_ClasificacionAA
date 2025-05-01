@@ -317,9 +317,9 @@ En este ejercicio se nos pide que grafiquemos las curvas de aprendizaje para los
 En cada caso, aumentar el tamaño del conjunto de entrenamiento provoca un cambio en las curvas de aprendizaje. 
 
 \begin{itemize}
-    \item Para el caso de SVM, parece acercarse de forma cada vez menor (asintótica) a un valor, dando un leve indicio de que aumentar la cantidad de datos sería beneficioso.
-    \item Por otra parte, el árbol de decisión no tiene un comportamiento tan demarcado, indicando ``al final'' que aumentar los datos disminuiría el rendimiento.
-    \item En el caso de LDA, se ve un claro caso de cómo más datos ayudarían a mejorar el rendimiento.
+    \item Para el caso de SVM, aumentar la cantidad de datos de entrenamiento no afecta el training AUC lo cual es consistente con lo visto en la curva de complejidad, mientras que en el AUC de validacion parece alcanzarse un estado estacionario donde el modelo podria seguir mejorando pero muy poco.
+    \item Por otra parte, el árbol de decisión no tiene un comportamiento tan demarcado, el grafico indica que aumentar la cantidad de datos disminuye la performance en el training, esto puede deberse a que el modelo es demasiado simple y al aumentar la cantidad de datos no logra aprender correctamente los patrones subyacentes.
+    \item En el caso de LDA, el aumento de datos de entrenamiento genera que el score de validacion aumente lo que hace pensar que se podria seguir mejorando el modelo con mas datos.
 \end{itemize}
 
 Como conclusión general, podemos afirmar que ningún algoritmo parece haber alcanzado su límite, y aumentar la cantidad de datos de entrenamiento debería provocar un cambio perceptible.
@@ -334,20 +334,15 @@ Como conclusión general, podemos afirmar que ningún algoritmo parece haber alc
      \label{fig:complejidad_random_forest}
  \end{figure}
 
- Podemos ver que el train\_score siempre es 1. Esto se explica con que los árboles usados en \textit{RandomForest} tienen altura indefinida, por lo que son flexibles para adaptarse a los datos de entrenamiento y overfittear. 
- Por otro lado, en el AUCROC del validation set observamos que los valores oscilan entre 0.8 y 0.75, lo que nos indica que el parámetro \textit{max\_features} no parece influir en la AUCROC de validación. Esto puede deberse a la baja correlación que hay entre los features. 
- Para observarlo calculamos la matriz de correlación para los features y en la figura \ref{fig:heat_map_correlacion} se observa dicha matriz para los primeros 20 features: 
+ Se observa que el train\_score siempre es 1. Esto se explica con que los árboles usados en \textit{RandomForest} tienen altura indefinida, por lo que son flexibles para adaptarse a los datos de entrenamiento y overfittear. 
 
- \begin{figure}[H]
-     \centering
-     \includegraphics[width=0.8\linewidth]{img/correlacion_top20.png}
-     \caption{Matriz de correlación para los primeros 20 features}
-     \label{fig:heat_map_correlacion}
- \end{figure}
+ En el AUCROC del validation set se observa que los valores oscilan entre 0.8 y 0.75, lo que indica que el parámetro \textit{max\_features} no parece influir en la AUCROC de validación. Una posible justificación para esto podría ser que dada la poca cantidad de datos y que el modelo aprende muy bien los patrones subyacentes en el training set (los árboles del \textit{RandomForest} tienen como defecto altura infinita) la variación entre proporciones consideradas en cada split no afecta la performance del modelo. 
+ También se consideró que los subconjuntos de features elegidos para cada valor de 
+ $max\_features$ son uniformes en calidad de información para el modelo. Se intentó explorar esta idea estudiando la correlación entre features, y se encontró que hay descorrelación entre pares.
 
-Dada la baja correlación entre features, cada subconjunto seleccionado para hacer el split en los árboles puede aportar igual cantidad de información, por lo que la performance no varía significativamente al variar el parámetro \textit{max\_features}.
+Se graficó la curva de aprendizaje para Random Forest (ver figura \ref{fig:aprendizaje_random_forest}) donde se observa que la cantidad de datos no afecta al training score, lo que es consistente con lo visualizado en la curva de complejidad. 
 
-En la figura \ref{fig:aprendizaje_random_forest} vemos la curva de aprendizaje del \textit{RandomForest}, y volviendo al análisis del inciso anterior, podríamos decir que al igual que los demás modelos, más datos equivaldrían a un mejor rendimiento.
+Con respecto al validation score se podría decir que parece haber una tendencia a seguir aumentado a medida que se agregan más datos.
 
 \begin{figure}[h!]
     \centering
